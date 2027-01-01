@@ -1,0 +1,19 @@
+[package]
+name = "openvolvo-protocol"
+description = "Wire types, OAuth helpers, command guards, and response decoding for the official Volvo Cars APIs, with no I/O"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+
+[dependencies]
+base64 = "0.23.1"
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11.3"
+thiserror = "2.0.24"
+
+[lints]
+workspace = true

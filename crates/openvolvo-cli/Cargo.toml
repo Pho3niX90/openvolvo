@@ -1,0 +1,29 @@
+[package]
+name = "openvolvo-cli"
+description = "Command line for openvolvo: offline checks, OAuth sign-in, read-only telemetry, and gated commands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+
+[[bin]]
+name = "openvolvo"
+path = "src/main.rs"
+
+[dependencies]
+openvolvo-client = { workspace = true, features = ["testing"] }
+openvolvo-protocol.workspace = true
+base64 = "0.23.1"
+clap = { version = "4.6", features = ["derive"] }
+getrandom = "0.4"
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1.54", default-features = false, features = ["rt"] }
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["macros", "process", "rt-multi-thread"] }
+
+[lints]
+workspace = true

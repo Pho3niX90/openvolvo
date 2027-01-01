@@ -1,0 +1,32 @@
+[package]
+name = "openvolvo-client"
+description = "Async rustls client for the official Volvo Cars APIs: OAuth, read-only telemetry, and single-shot commands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+
+[features]
+# Loopback fake Volvo ID + API server and offline self-test (`openvolvo_client::testing`).
+testing = ["dep:base64", "dep:tokio"]
+
+[dependencies]
+openvolvo-protocol.workspace = true
+httpdate = "1"
+reqwest = { version = "0.12.23", default-features = false, features = ["json", "rustls-tls"] }
+serde.workspace = true
+serde_json.workspace = true
+base64 = { version = "0.23.1", optional = true }
+tokio = { version = "1.54", default-features = false, features = ["io-util", "net", "rt", "time"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread"] }
+
+[[test]]
+name = "client"
+required-features = ["testing"]
+
+[lints]
+workspace = true
